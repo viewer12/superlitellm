@@ -14,7 +14,7 @@ import secrets
 import sys
 import sysconfig
 from pathlib import Path
-from typing import Dict, List, Optional, Set
+from typing import Dict, List, Optional, Set, NamedTuple
 
 # termios / tty are Unix-only; fall back gracefully on Windows
 try:
@@ -28,6 +28,14 @@ except ImportError:
     _HAS_RAW_TERMINAL = False
 
 from litellm.utils import check_valid_key
+
+
+class ProxySettings(NamedTuple):
+    port: int
+    master_key: str
+    ui_username: str
+    ui_password: str
+
 
 # ---------------------------------------------------------------------------
 # Provider definitions
@@ -238,20 +246,20 @@ class SetupWizard:
 
         providers = SetupWizard._select_providers()
         env_vars = SetupWizard._collect_keys(providers)
-        port, master_key = SetupWizard._proxy_settings()
+        proxy_settings = SetupWizard._proxy_settings()
 
         config_path = Path(os.getcwd()) / "litellm_config.yaml"
         try:
             config_path.write_text(
-                SetupWizard._build_config(providers, env_vars, master_key)
+                SetupWizard._build_config(providers, env_vars, proxy_settings)
             )
         except OSError as exc:
             print(f"\n  {bold(_CROSS + ' Could not write config:')} {exc}")
             print("  Try running from a directory you have write access to.\n")
             return
 
-        SetupWizard._print_success(config_path, port, master_key)
-        SetupWizard._offer_start(config_path, port, master_key)
+        SetupWizard._print_success(config_path, proxy_settings)
+        SetupWizard._offer_start(config_path, proxy_settings)
 
     # ── welcome ─────────────────────────────────────────────────────────────
 
@@ -503,7 +511,7 @@ class SetupWizard:
     # ── proxy settings ───────────────────────────────────────────────────────
 
     @staticmethod
-    def _proxy_settings() -> "tuple[int, str]":
+    def _proxy_settings() -> ProxySettings:
         print()
         print(_divider())
         print()
@@ -520,7 +528,9 @@ class SetupWizard:
             print(grey("  Enter a valid port number (1–65535)."))
         key_raw = _styled_input(f"  {blue('❯')} Master key {grey('[auto-generate]')}: ")
         master_key = key_raw if key_raw else f"sk-{secrets.token_urlsafe(32)}"
-        return port, master_key
+        ui_username = f"admin-{secrets.token_hex(3)}"
+        ui_password = f"ui-{secrets.token_urlsafe(18)}"
+        return ProxySettings(port, master_key, ui_username, ui_password)
 
     # ── config generation ────────────────────────────────────────────────────
 
@@ -528,9 +538,13 @@ class SetupWizard:
     def _build_config(
         providers: List[Dict],
         env_vars: Dict[str, str],
-        master_key: str,
+        proxy_settings: ProxySettings,
     ) -> str:
-        env_copy = dict(env_vars)  # work on a copy — do not mutate caller's dict
+        env_copy = {
+            **env_vars,
+            "UI_USERNAME": proxy_settings.ui_username,
+            "UI_PASSWORD": proxy_settings.ui_password,
+        }
         lines = ["model_list:"]
         for p in providers:
             # Only emit models for providers that actually have credentials
@@ -575,7 +589,7 @@ class SetupWizard:
         lines += [
             "",
             "general_settings:",
-            f'  master_key: "{_yaml_escape(master_key)}"',
+            f'  master_key: "{_yaml_escape(proxy_settings.master_key)}"',
             "",
         ]
 
@@ -591,7 +605,7 @@ class SetupWizard:
     # ── success + launch ─────────────────────────────────────────────────────
 
     @staticmethod
-    def _print_success(config_path: Path, port: int, master_key: str) -> None:
+    def _print_success(config_path: Path, proxy_settings: ProxySettings) -> None:
         print()
         print(_divider())
         print()
@@ -599,18 +613,26 @@ class SetupWizard:
         print()
         print(f"  {bold('To start your proxy:')}")
         print()
-        print(f"    {grey('$')} litellm --config {config_path} --port {port}")
+        print(
+            f"    {grey('$')} litellm --config {config_path} --port {proxy_settings.port}"
+        )
+        print()
+        print(f"  {bold('Open the admin page:')}")
+        print()
+        print(f"    http://localhost:{proxy_settings.port}/ui/")
+        print(f"    username: {proxy_settings.ui_username}")
+        print(f"    password: {proxy_settings.ui_password}")
         print()
         print(f"  {bold('Then set your client:')}")
         print()
-        print(f"    export OPENAI_BASE_URL=http://localhost:{port}")
-        print(f"    export OPENAI_API_KEY={master_key}")
+        print(f"    export OPENAI_BASE_URL=http://localhost:{proxy_settings.port}")
+        print(f"    export OPENAI_API_KEY={proxy_settings.master_key}")
         print()
         print(_divider())
         print()
 
     @staticmethod
-    def _offer_start(config_path: Path, port: int, master_key: str) -> None:
+    def _offer_start(config_path: Path, proxy_settings: ProxySettings) -> None:
         start = _styled_input(
             f"  {blue('❯')} Start the proxy now? {grey('(Y/n)')}: "
         ).lower()
@@ -621,7 +643,9 @@ class SetupWizard:
             )
             print()
             print(
-                grey(f"  Quick test once running:  curl http://localhost:{port}/health")
+                grey(
+                    f"  Quick test once running:  curl http://localhost:{proxy_settings.port}/health"
+                )
             )
             print()
             return
@@ -629,20 +653,24 @@ class SetupWizard:
         print()
         print(_divider())
         print()
-        print(f"  {bold('Proxy is starting on')} http://localhost:{port}")
+        print(
+            f"  {bold('Proxy is starting on')} http://localhost:{proxy_settings.port}"
+        )
         print()
         print(grey("  Your proxy is OpenAI-compatible. Point any OpenAI SDK at it:"))
         print()
-        print(f"    export OPENAI_BASE_URL=http://localhost:{port}")
-        print(f"    export OPENAI_API_KEY={master_key}")
+        print(f"    export OPENAI_BASE_URL=http://localhost:{proxy_settings.port}")
+        print(f"    export OPENAI_API_KEY={proxy_settings.master_key}")
         print()
         print(grey("  Quick test (in another terminal):"))
         print()
-        print(f"    curl http://localhost:{port}/health")
+        print(f"    curl http://localhost:{proxy_settings.port}/health")
         print()
         print(grey("  Dashboard:"))
         print()
-        print(f"    http://localhost:{port}/ui  {grey('(login with your master key)')}")
+        print(
+            f"    http://localhost:{proxy_settings.port}/ui  {grey('(use the generated username and password above)')}"
+        )
         print()
         print(_divider())
         print()
@@ -662,7 +690,9 @@ class SetupWizard:
             )  # noqa: S606
         except OSError as exc:
             print(f"\n  {bold(_CROSS + ' Could not start proxy:')} {exc}")
-            print(f"  Run manually:  litellm --config {config_path} --port {port}\n")
+            print(
+                f"  Run manually:  litellm --config {config_path} --port {proxy_settings.port}\n"
+            )
 
 
 # ---------------------------------------------------------------------------

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" role="img" aria-label="LiteLLM Control login preview">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="0.52" stop-color="#eef2ff"/>
+      <stop offset="1" stop-color="#ecfdf5"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="26" stdDeviation="34" flood-color="#cbd5e1" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+  <rect width="1440" height="1000" fill="url(#bg)"/>
+  <circle cx="1190" cy="170" r="300" fill="#10b981" opacity="0.08"/>
+  <circle cx="270" cy="140" r="360" fill="#6366f1" opacity="0.08"/>
+  <rect x="464" y="112" width="512" height="776" rx="32" fill="#ffffff" opacity="0.92" filter="url(#shadow)"/>
+  <text x="720" y="165" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui" font-size="30" font-weight="700" fill="#18181b">LiteLLM Control</text>
+  <text x="720" y="229" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui" font-size="24" font-weight="700" fill="#27272a">Welcome back</text>
+  <text x="720" y="265" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui" font-size="14" fill="#8b8b8b">Manage provider keys, proxy keys, usage, budgets, and routing from one</text>
+  <text x="720" y="287" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui" font-size="14" fill="#8b8b8b">calm workspace.</text>
+  <rect x="489" y="309" width="462" height="223" rx="8" fill="#e0f2fe" stroke="#60a5fa"/>
+  <circle cx="526" cy="342" r="11" fill="none" stroke="#1677ff" stroke-width="2"/>
+  <text x="526" y="347" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui" font-size="15" font-weight="700" fill="#1677ff">i</text>
+  <text x="550" y="348" font-family="Inter, ui-sans-serif, system-ui" font-size="16" fill="#27272a">Default Credentials</text>
+  <text x="550" y="379" font-family="Inter, ui-sans-serif, system-ui" font-size="14" fill="#27272a">Fresh setup wizard installs now print a random admin</text>
+  <text x="550" y="398" font-family="Inter, ui-sans-serif, system-ui" font-size="14" fill="#27272a">username and password. For older configs, Username is</text>
+  <rect x="552" y="405" width="48" height="21" rx="4" fill="#e5e7eb" stroke="#cbd5e1"/>
+  <text x="576" y="420" text-anchor="middle" font-family="monospace" font-size="12" fill="#27272a">admin</text>
+  <text x="605" y="420" font-family="Inter, ui-sans-serif, system-ui" font-size="14" fill="#27272a">and Password is your LiteLLM Proxy</text>
+  <rect x="552" y="427" width="82" height="21" rx="4" fill="#e5e7eb" stroke="#cbd5e1"/>
+  <text x="593" y="442" text-anchor="middle" font-family="monospace" font-size="12" fill="#27272a">MASTER_KEY</text>
+  <text x="638" y="442" font-family="Inter, ui-sans-serif, system-ui" font-size="14" fill="#27272a">.</text>
+  <text x="550" y="472" font-family="Inter, ui-sans-serif, system-ui" font-size="14" fill="#27272a">Need to set UI credentials or SSO?</text>
+  <text x="775" y="472" font-family="Inter, ui-sans-serif, system-ui" font-size="14" fill="#1677ff">Check the</text>
+  <text x="550" y="492" font-family="Inter, ui-sans-serif, system-ui" font-size="14" fill="#1677ff">documentation.</text>
+  <text x="489" y="564" font-family="Inter, ui-sans-serif, system-ui" font-size="14" fill="#27272a">Username</text>
+  <rect x="489" y="579" width="462" height="40" rx="12" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="502" y="604" font-family="Inter, ui-sans-serif, system-ui" font-size="16" fill="#b8b8b8">Enter your username</text>
+  <text x="489" y="659" font-family="Inter, ui-sans-serif, system-ui" font-size="14" fill="#27272a">Password</text>
+  <rect x="489" y="673" width="462" height="39" rx="12" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="502" y="698" font-family="Inter, ui-sans-serif, system-ui" font-size="16" fill="#b8b8b8">Enter your password</text>
+  <rect x="489" y="737" width="462" height="39" rx="8" fill="#1677ff"/>
+  <text x="720" y="762" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui" font-size="16" fill="#ffffff">Login</text>
+  <rect x="489" y="801" width="462" height="39" rx="8" fill="#f5f5f5" stroke="#d1d5db"/>
+  <text x="720" y="826" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui" font-size="16" fill="#b8b8b8">Login with SSO</text>
+</svg>
