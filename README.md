@@ -39,6 +39,18 @@
 
 <img alt="LiteLLM AI Gateway" src="https://github.com/user-attachments/assets/c5ee0412-6fb5-4fb6-ab5b-bafae4209ca6" />
 
+## Admin UI Preview
+
+These screenshots show the simplified single-admin key proxy experience from the local dashboard preview.
+
+### Login
+
+![LiteLLM Control login preview](docs/assets/admin-preview/login.svg)
+
+### Dashboard
+
+![LiteLLM Control dashboard preview](docs/assets/admin-preview/dashboard.svg)
+
 ---
 
 ## What is LiteLLM
