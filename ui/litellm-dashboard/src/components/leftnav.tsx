@@ -3,31 +3,13 @@ import { useTeams } from "@/app/(dashboard)/hooks/teams/useTeams";
 import useAuthorized from "@/app/(dashboard)/hooks/useAuthorized";
 import {
   ApiOutlined,
-  ApartmentOutlined,
-  AppstoreOutlined,
-  AuditOutlined,
-  BankOutlined,
   BarChartOutlined,
-  BgColorsOutlined,
   BlockOutlined,
-  BookOutlined,
   CreditCardOutlined,
-  DatabaseOutlined,
-  ExperimentOutlined,
   ExportOutlined,
-  FileTextOutlined,
-  FolderOutlined,
   KeyOutlined,
   LineChartOutlined,
-  PlayCircleOutlined,
-  RobotOutlined,
-  SafetyOutlined,
-  SearchOutlined,
   SettingOutlined,
-  TagsOutlined,
-  TeamOutlined,
-  ToolOutlined,
-  UserOutlined,
 } from "@ant-design/icons";
 import type { MenuProps } from "antd";
 import { ConfigProvider, Layout, Menu } from "antd";
@@ -38,9 +20,7 @@ import {
   isAdminRole,
   isUserTeamAdminForAnyTeam,
   rolesAllowedToViewWriteScopedPages,
-  rolesWithWriteAccess,
 } from "../utils/roles";
-import NewBadge from "./common_components/NewBadge";
 import type { Organization } from "./networking";
 import UsageIndicator from "./UsageIndicator";
 import { MIGRATED_PAGES, migratedHref, legacyPageHref } from "@/utils/migratedPages";
@@ -80,178 +60,33 @@ interface MenuGroup {
 // Menu groups organized by category - defined outside component for export
 const menuGroups: MenuGroup[] = [
   {
-    groupLabel: "AI GATEWAY",
+    groupLabel: "CONTROL",
     items: [
       {
         key: "api-keys",
         page: "api-keys",
-        label: "Virtual Keys",
+        label: "Proxy Keys",
         icon: <KeyOutlined />,
-      },
-      {
-        key: "llm-playground",
-        page: "llm-playground",
-        label: "Playground",
-        icon: <PlayCircleOutlined />,
-        roles: rolesWithWriteAccess,
       },
       {
         key: "models",
         page: "models",
-        label: "Models + Endpoints",
+        label: "Provider Keys",
         icon: <BlockOutlined />,
-        // Admin Viewer can view models read-only (write actions are
-        // hidden inside the page); Playground above stays write-only.
         roles: rolesAllowedToViewWriteScopedPages,
       },
-      {
-        key: "agentic",
-        page: "agentic",
-        label: "Agentic",
-        icon: <RobotOutlined />,
-        children: [
-          {
-            key: "agents",
-            page: "agents",
-            label: "Agents",
-            icon: <RobotOutlined />,
-            // Admin Viewer can view agents read-only (write actions are
-            // hidden inside the page); Playground above stays write-only.
-            roles: rolesAllowedToViewWriteScopedPages,
-          },
-          {
-            key: "workflows",
-            page: "workflows",
-            label: "Workflow Runs",
-            icon: <ApartmentOutlined />,
-          },
-          {
-            key: "memory",
-            page: "memory",
-            label: "Memory",
-            icon: <BookOutlined />,
-          },
-        ],
-      },
-      {
-        key: "mcp-servers",
-        page: "mcp-servers",
-        label: "MCP Servers",
-        icon: <ToolOutlined />,
-      },
-      {
-        key: "skills",
-        page: "skills",
-        label: "Skills",
-        icon: <ApiOutlined />,
-        roles: all_admin_roles,
-      },
-      {
-        key: "guardrails",
-        page: "guardrails",
-        label: "Guardrails",
-        icon: <SafetyOutlined />,
-      },
-      {
-        key: "policies",
-        page: "policies",
-        label: <span className="flex items-center gap-4">Policies</span>,
-        icon: <AuditOutlined />,
-        roles: all_admin_roles,
-      },
-      {
-        key: "tools",
-        page: "tools",
-        label: "Tools",
-        icon: <ToolOutlined />,
-        children: [
-          {
-            key: "search-tools",
-            page: "search-tools",
-            label: "Search Tools",
-            icon: <SearchOutlined />,
-          },
-          {
-            key: "vector-stores",
-            page: "vector-stores",
-            label: "Vector Stores",
-            icon: <DatabaseOutlined />,
-          },
-          {
-            key: "tool-policies",
-            page: "tool-policies",
-            label: "Tool Policies",
-            icon: <SafetyOutlined />,
-          },
-        ],
-      },
-    ],
-  },
-  {
-    groupLabel: "OBSERVABILITY",
-    items: [
       {
         key: "new_usage",
         page: "new_usage",
         icon: <BarChartOutlined />,
         roles: [...all_admin_roles, ...internalUserRoles],
-        label: "Usage",
+        label: "Dashboard",
       },
       {
         key: "logs",
         page: "logs",
-        label: "Logs",
+        label: "Requests",
         icon: <LineChartOutlined />,
-      },
-      {
-        key: "guardrails-monitor",
-        page: "guardrails-monitor",
-        label: "Guardrails Monitor",
-        icon: <SafetyOutlined />,
-        roles: [...all_admin_roles, ...internalUserRoles],
-      },
-    ],
-  },
-  {
-    groupLabel: "ACCESS CONTROL",
-    items: [
-      {
-        key: "teams",
-        page: "teams",
-        label: "Teams",
-        icon: <TeamOutlined />,
-      },
-      {
-        key: "projects",
-        page: "projects",
-        label: (
-          <span className="flex items-center gap-2">
-            Projects <NewBadge />
-          </span>
-        ),
-        icon: <FolderOutlined />,
-        roles: all_admin_roles,
-      },
-      {
-        key: "users",
-        page: "users",
-        label: "Internal Users",
-        icon: <UserOutlined />,
-        roles: all_admin_roles,
-      },
-      {
-        key: "organizations",
-        page: "organizations",
-        label: "Organizations",
-        icon: <BankOutlined />,
-        roles: all_admin_roles,
-      },
-      {
-        key: "access-groups",
-        page: "access-groups",
-        label: "Access Groups",
-        icon: <BlockOutlined />,
-        roles: all_admin_roles,
       },
       {
         key: "budgets",
@@ -263,130 +98,27 @@ const menuGroups: MenuGroup[] = [
     ],
   },
   {
-    groupLabel: "DEVELOPER TOOLS",
+    groupLabel: "OPERATE",
     items: [
+      {
+        key: "router-settings",
+        page: "router-settings",
+        label: "Load Balancing",
+        icon: <SettingOutlined />,
+        roles: all_admin_roles,
+      },
       {
         key: "api_ref",
         page: "api_ref",
-        label: "API Reference",
+        label: "Integration Guide",
         icon: <ApiOutlined />,
       },
       {
-        key: "model-hub-table",
-        page: "model-hub-table",
-        label: "AI Hub",
-        icon: <AppstoreOutlined />,
-      },
-
-      {
-        key: "learning-resources",
-        page: "learning-resources",
-        label: "Learning Resources",
-        icon: <BookOutlined />,
-        external_url: "https://models.litellm.ai/cookbook",
-      },
-      {
-        key: "experimental",
-        page: "experimental",
-        label: "Experimental",
-        icon: <ExperimentOutlined />,
-        children: [
-          {
-            key: "caching",
-            page: "caching",
-            label: "Caching",
-            icon: <DatabaseOutlined />,
-            roles: all_admin_roles,
-          },
-          {
-            key: "prompts",
-            page: "prompts",
-            label: "Prompts",
-            icon: <FileTextOutlined />,
-            roles: all_admin_roles,
-          },
-          {
-            key: "transform-request",
-            page: "transform-request",
-            label: "API Playground",
-            icon: <ApiOutlined />,
-            roles: [...all_admin_roles, ...internalUserRoles],
-          },
-          {
-            key: "tag-management",
-            page: "tag-management",
-            label: "Tag Management",
-            icon: <TagsOutlined />,
-            roles: all_admin_roles,
-          },
-          {
-            key: "4",
-            page: "usage",
-            label: "Old Usage",
-            icon: <BarChartOutlined />,
-          },
-        ],
-      },
-    ],
-  },
-  {
-    groupLabel: "SETTINGS",
-    roles: all_admin_roles,
-    items: [
-      {
-        key: "settings",
-        page: "settings",
-        label: (
-          <span className="flex items-center gap-2">
-            Settings <NewBadge />
-          </span>
-        ),
+        key: "admin-panel",
+        page: "admin-panel",
+        label: "Settings",
         icon: <SettingOutlined />,
         roles: all_admin_roles,
-        children: [
-          {
-            key: "router-settings",
-            page: "router-settings",
-            label: "Router Settings",
-            icon: <SettingOutlined />,
-            roles: all_admin_roles,
-          },
-          {
-            key: "logging-and-alerts",
-            page: "logging-and-alerts",
-            label: "Logging & Alerts",
-            icon: <SettingOutlined />,
-            roles: all_admin_roles,
-          },
-          {
-            key: "admin-panel",
-            page: "admin-panel",
-            label: (
-              <span className="flex items-center gap-2">
-                Admin Settings{" "}
-                <NewBadge dot>
-                  <span />
-                </NewBadge>
-              </span>
-            ),
-            icon: <SettingOutlined />,
-            roles: all_admin_roles,
-          },
-          {
-            key: "cost-tracking",
-            page: "cost-tracking",
-            label: "Cost Tracking",
-            icon: <BarChartOutlined />,
-            roles: all_admin_roles,
-          },
-          {
-            key: "ui-theme",
-            page: "ui-theme",
-            label: "UI Theme",
-            icon: <BgColorsOutlined />,
-            roles: all_admin_roles,
-          },
-        ],
       },
     ],
   },
@@ -556,7 +288,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               fontWeight: 600,
               color: "#6b7280",
               letterSpacing: "0.05em",
-              padding: "12px 0 4px 12px",
+              padding: "16px 0 8px 14px",
               display: "block",
               marginBottom: "2px",
             }}
@@ -616,9 +348,9 @@ const Sidebar: React.FC<SidebarProps> = ({
     <Layout>
       <Sider
         theme="light"
-        width={220}
+        width={248}
         collapsed={collapsed}
-        collapsedWidth={80}
+        collapsedWidth={88}
         collapsible
         trigger={null}
         style={{
@@ -631,12 +363,12 @@ const Sidebar: React.FC<SidebarProps> = ({
             components: {
               Menu: {
                 iconSize: 15,
-                fontSize: 13,
+                fontSize: 14,
                 itemMarginInline: 4,
                 itemPaddingInline: 8,
-                itemHeight: 30,
-                itemBorderRadius: 6,
-                subMenuItemBorderRadius: 6,
+                itemHeight: 42,
+                itemBorderRadius: 14,
+                subMenuItemBorderRadius: 14,
                 groupTitleFontSize: 10,
                 groupTitleLineHeight: 1.5,
               },
@@ -653,12 +385,12 @@ const Sidebar: React.FC<SidebarProps> = ({
               borderRight: 0,
               backgroundColor: "transparent",
               fontSize: "13px",
-              paddingTop: "4px",
+              paddingTop: "8px",
             }}
             items={buildMenuItems()}
           />
         </ConfigProvider>
-        {isAdminRole(userRole) && !collapsed && <UsageIndicator accessToken={accessToken} width={220} />}
+        {isAdminRole(userRole) && !collapsed && <UsageIndicator accessToken={accessToken} width={248} />}
       </Sider>
     </Layout>
   );

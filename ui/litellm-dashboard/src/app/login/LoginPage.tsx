@@ -150,7 +150,7 @@ function LoginPageContent() {
         <Card className="w-full max-w-lg shadow-md">
           <Space direction="vertical" size="middle" className="w-full">
             <div className="text-center">
-              <Title level={2}>🚅 LiteLLM</Title>
+              <Title level={2}>LiteLLM Control</Title>
             </div>
 
             <Alert
@@ -176,16 +176,18 @@ function LoginPageContent() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-lg shadow-md">
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-50 via-indigo-50 to-emerald-50 p-6">
+      <Card className="w-full max-w-lg rounded-[32px] border border-white/70 bg-white/85 shadow-2xl shadow-slate-200/80 backdrop-blur">
         <Space direction="vertical" size="middle" className="w-full">
           <div className="text-center">
-            <Title level={2}>🚅 LiteLLM</Title>
+            <Title level={2}>LiteLLM Control</Title>
           </div>
 
           <div className="text-center">
-            <Title level={3}>Login</Title>
-            <Text type="secondary">Access your LiteLLM Admin UI.</Text>
+            <Title level={3}>Welcome back</Title>
+            <Text type="secondary">
+              Manage provider keys, proxy keys, usage, budgets, and routing from one calm workspace.
+            </Text>
           </div>
 
           <Alert
@@ -193,9 +195,9 @@ function LoginPageContent() {
             description={
               <>
                 <Paragraph className="text-sm">
-                  By default, Username is <code className="bg-gray-100 px-1 py-0.5 rounded text-xs">admin</code> and
-                  Password is your set LiteLLM Proxy
-                  <code className="bg-gray-100 px-1 py-0.5 rounded text-xs">MASTER_KEY</code>.
+                  Fresh setup wizard installs now print a random admin username and password. For older configs,
+                  Username is <code className="bg-gray-100 px-1 py-0.5 rounded text-xs">admin</code> and Password is
+                  your LiteLLM Proxy <code className="bg-gray-100 px-1 py-0.5 rounded text-xs">MASTER_KEY</code>.
                 </Paragraph>
                 <Paragraph className="text-sm">
                   Need to set UI credentials or SSO?{" "}
@@ -242,7 +244,7 @@ function LoginPageContent() {
                 onChange={(e) => setUsername(e.target.value)}
                 disabled={isLoginLoading}
                 size="large"
-                className="rounded-md border-gray-300"
+                className="rounded-xl border-gray-300"
               />
             </Form.Item>
 

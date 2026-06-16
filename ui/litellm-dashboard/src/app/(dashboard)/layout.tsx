@@ -25,7 +25,7 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex min-h-screen flex-col text-slate-900">
       <Navbar
         accessToken={accessToken}
         isPublicPage={false}
@@ -33,11 +33,13 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
         onToggleSidebar={() => setSidebarCollapsed((v) => !v)}
       />
       <DebugWarningBanner accessToken={accessToken} />
-      <div className="flex flex-1">
-        <div className="mt-2">
+      <div className="flex flex-1 gap-4 px-4 py-4">
+        <div className="rounded-[28px] border border-white/70 bg-white/75 p-2 shadow-xl shadow-slate-200/60 backdrop-blur">
           <SidebarProvider setPage={navigateToPage} defaultSelectedKey={page} sidebarCollapsed={sidebarCollapsed} />
         </div>
-        <main className="flex-1">{children}</main>
+        <main className="min-w-0 flex-1 rounded-[32px] border border-white/70 bg-white/70 shadow-xl shadow-slate-200/60 backdrop-blur">
+          {children}
+        </main>
       </div>
     </div>
   );
