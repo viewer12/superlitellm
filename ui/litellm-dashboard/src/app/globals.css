@@ -19,7 +19,36 @@
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: linear-gradient(to bottom, transparent, rgb(var(--background-end-rgb))) rgb(var(--background-start-rgb));
+  background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.12), transparent 32rem),
+    radial-gradient(circle at 85% 8%, rgba(16, 185, 129, 0.12), transparent 28rem),
+    linear-gradient(180deg, #f8fafc 0%, #eef2ff 48%, #f8fafc 100%);
+  min-height: 100vh;
+}
+
+.ant-layout {
+  background: transparent !important;
+}
+
+.custom-sidebar-menu .ant-menu-item,
+.custom-sidebar-menu .ant-menu-submenu-title {
+  margin-bottom: 6px !important;
+  color: #475569;
+}
+
+.custom-sidebar-menu .ant-menu-item-selected {
+  background: linear-gradient(135deg, #111827 0%, #334155 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16);
+}
+
+.custom-sidebar-menu .ant-menu-item-selected a {
+  color: #ffffff !important;
+}
+
+.custom-sidebar-menu .ant-menu-item:hover,
+.custom-sidebar-menu .ant-menu-submenu-title:hover {
+  background: rgba(255, 255, 255, 0.82) !important;
+  color: #0f172a !important;
 }
 
 @layer utilities {
